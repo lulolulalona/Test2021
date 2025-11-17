@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Eckhorst Veranstaltungen</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+</head>
+<script>
+    // Ziel-Datum einstellen (z.B. Silvester)
+    var countDownDate = new Date("Nov 28, 2025 18:30:00").getTime();
+
+    // Jede Sekunde updaten
+    var x = setInterval(function () {
+
+        // Aktuelles Datum/Zeit
+        var now = new Date().getTime();
+
+        // Abstand zum Ziel-Datum
+        var distance = countDownDate - now;
+
+        // Zeit-Berechnung für Tage, Stunden, Minuten, Sekunden
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Ausgabe im Element mit id="countdown"
+        document.getElementById("countdown").innerHTML =
+            days + " T: " + hours + " Std: " + minutes + " Min: " + seconds + " Sek ";
+
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("countdown").innerHTML = "🎉 Veranstaltung gestartet!";
+        }
+    }, 1000);
+</script>
+
+<body>
+
+
+    <div class="topbar">
+
+        <!----Logo---->
+
+        <a href="homepage.html" class="logo-link">
+            <img src="EckVer_noBg.png" alt="Logo" class="myimage">
+        </a>
+        <nav>
+            <!----Dropdown-Menü---->
+            <ul class="dropdown">
+                <!----home---->
+                <li class="drop_hom1"><a href="homepage.html">Home</a></li>
+                <li>
+                    <!----Über Uns---->
+                    <a href="drop_people">Über Uns</a>
+                    <ul class="dropdown_people">
+                        <a href="drop_Men1.html">Menschen</a>
+                        <br>
+                        <a href="drop_Ide1.html">Unsere Idee</a>
+                    </ul>
+                </li>
+                <li>
+                    <!----Veranstaltungen---->
+                    <a href="drop_home">Veranstaltungen</a>
+                    <ul class="dropdown_events">
+                        <a href="drop_ver1">Veranstaltungen</a>
+                        <br>
+                        <a href="drop_ter1">Termine</a>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!---Hintergrundbild mit Text--->
+    <div class="background">
+        <img src="background_home-sharp.png" alt="Hintergrundbild" class="background-image">
+
+        <div class="overlay-text1">
+            Willkommen bei unseren Veranstaltungen!
+            <br>
+            -
+            <br>
+            RedeEcke in der Kuhle:
+            <!----Countdown-Timer---->
+            <div id="countdown"></div>
+        </div>
+    </div>
+
+    <div class="background">
+        <img src="background_home-sharp.png" alt="Hintergrundbild" class="background-image">
+
+        <div class="overlay-text1">
+            Willkommen bei unseren Veranstaltungen!
+            <br>
+            -
+            <br>
+            RedeEcke in der Kuhle:
+            <!----Countdown-Timer---->
+            <div id="countdown"></div>
+        </div>
+    </div>
+
+
+
+
+</body>
+
+</html>
